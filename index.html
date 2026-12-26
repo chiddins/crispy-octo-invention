@@ -352,7 +352,7 @@ small.foot{display:block;color:var(--faint);text-align:center;padding:8px 0 26px
   <div class="wrap hbar">
     <div class="brand">
       <span class="logo" aria-hidden="true"><span></span></span>
-      <div style="min-width:0"><h1>Brick Bag Merge <span class="verwrap"><span class="ver">v0.22.5</span><span class="beta">Beta</span></span></h1><div class="tagline">Pick bags &middot; sum the parts &middot; one pick&#8209;list</div></div>
+      <div style="min-width:0"><h1>Brick Bag Merge <span class="verwrap"><span class="ver">v0.22.6</span><span class="beta">Beta</span></span></h1><div class="tagline">Pick bags &middot; sum the parts &middot; one pick&#8209;list</div></div>
     </div>
     <button class="iconbtn s-none" id="syncBtn" title="Sync: not set up" aria-label="Sync: not set up"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path class="ico-ok" d="m8.8 13.6 2.3 2.3 4.4-4.6"/><path class="ico-err" d="m9.9 11.4 4.4 4.4m0-4.4-4.4 4.4"/></svg><span class="synclbl" id="syncLbl"></span></button>
     <label class="toggle hdrtog hide" id="progToggle" title="Show progress"><input type="checkbox" class="cbx" id="progOn" aria-label="Show progress"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><svg class="tgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" opacity=".35"/><path d="M4 8h10M4 16h5"/></svg><span class="tglbl">Show progress</span></label>
@@ -2611,7 +2611,7 @@ function gotOf(set,g){return Math.max(0,Math.min(g.grand,collectedQtyOf(set,g)))
 function setGot(set,g,v){v=Math.floor(Number(v));if(!isFinite(v))v=0;v=Math.max(0,Math.min(g.grand,v));if(v<=0)delete set.grabbed[g.key];else set.grabbed[g.key]=v;save();renderStats();renderList();}
 function grabAction(set,g,v){const cur=Math.max(0,Math.min(g.grand,Number(set.grabbed[g.key])||0));v=Math.max(0,Math.min(g.grand,Math.floor(Number(v))||0));if(v!==cur)setGot(set,g,v);}
 /* per-bag "collected" model: which bags each part has been pulled from */
-function afterPick(){save();renderStats();renderBags();renderList();}
+function afterPick(){dropDoneBags(curSet());save();renderStats();renderBags();renderList();}
 /* kind "view": fill the selected bags; "all": fill every bag; "add": n more, selected bags first; "count": n picked in total, selected bags first */
 function applyPick(set,g,kind,n){if(!set.collected)set.collected={};const c=set.collected[g.key]||(set.collected[g.key]={});if(kind==="add"){let rem=Math.max(0,Math.floor(n)||0);const bags=sortBags(Object.keys(g.allByBag));bags.filter(b=>set.selected[b]).concat(bags.filter(b=>!set.selected[b])).forEach(b=>{const q=bagQ(g,b),have=c[b]===true?q:Math.min(q,Number(c[b])||0),take=Math.min(rem,q-have);if(take>0){c[b]=have+take;rem-=take;}});}else if(kind==="count"){let rem=Math.max(0,Math.min(g.grand,Math.floor(n)||0));const bags=sortBags(Object.keys(g.allByBag));bags.filter(b=>set.selected[b]).concat(bags.filter(b=>!set.selected[b])).forEach(b=>{const take=Math.min(rem,bagQ(g,b));if(take>0)c[b]=take;else delete c[b];rem-=take;});}else{for(const b in (kind==="all"?g.allByBag:g.byBag))c[b]=bagQ(g,b);}if(!Object.keys(c).length)delete set.collected[g.key];}
 /* picking more of a part that is flagged missing asks whether that clears the flag */
@@ -2689,7 +2689,7 @@ function sortAgg(arr,s){
   return arr;
 }
 
-function render(){renderSetSel();syncFilters();renderBags();renderStats();renderList();}
+function render(){if(dropDoneBags(curSet()))save();renderSetSel();syncFilters();renderBags();renderStats();renderList();}
 function renderSetSel(){const sel=$("#setSel");sel.innerHTML="";DB.order.forEach(id=>{const s=DB.sets[id];if(!s)return;const o=document.createElement("option");o.value=id;o.textContent=s.name+" ("+s.entries.length+")";if(id===DB.current)o.selected=true;sel.appendChild(o);});if(!DB.order.length){const o=document.createElement("option");o.textContent="No sets yet";sel.appendChild(o);}}
 function syncFilters(){const s=curSet();if(catMS)catMS.setSelected(s?(s.fCat||[]):[]);if(colorMS)colorMS.setSelected(s?(s.fColor||[]):[]);}
 function renderBags(){
@@ -2715,6 +2715,8 @@ function renderBags(){
   else if(!shown.length)wrap.innerHTML='<div style="color:var(--muted);font-size:15.6px">All '+bags.length+' bags are complete.</div>';
 }
 function bagDone(p){return !!p&&p.total>0&&p.got>=p.total;}
+/* with completed bags hidden, a completed bag can't stay selected; returns true if any were unticked */
+function dropDoneBags(set){if(!set||!DB.hideDoneBags)return false;const prog=bagProgress(set);let ch=false;bagsOf(set).forEach(b=>{if(set.selected[b]&&bagDone(prog[b])){set.selected[b]=false;ch=true;}});return ch;}
 function shownBags(set,prog){prog=prog||bagProgress(set);return bagsOf(set).filter(b=>!(DB.hideDoneBags&&bagDone(prog[b])));}
 /* pieces picked / needed per bag (a part's picks count only up to what that bag needs) */
 function bagProgress(set){const qty={},out={};set.entries.forEach(e=>{const k=groupKey(e),b=String(e.bag),m=qty[k]||(qty[k]={});m[b]=(m[b]||0)+(Number(e.qty)||0);});for(const k in qty){const col=(set.collected&&set.collected[k])||{};for(const b in qty[k]){const q=qty[k][b],c=col[b],o=out[b]||(out[b]={got:0,total:0});o.total+=q;o.got+=Math.min(q,c===true?q:(Number(c)||0));}}return out;}
@@ -3161,7 +3163,7 @@ function init(){
   $(".setwrap").addEventListener("keydown",e=>{const items=$$("#settingsMenu .setitem"),i=items.indexOf(document.activeElement);if(e.key==="Escape"){if($("#settingsMenu").classList.contains("hide"))return;e.preventDefault();setMenu(false);$("#settingsBtn").focus();}else if((e.key==="ArrowDown"||e.key==="ArrowUp")&&!$("#settingsMenu").classList.contains("hide")){e.preventDefault();items[(i<0?(e.key==="ArrowDown"?0:-1):i+(e.key==="ArrowDown"?1:-1)+items.length)%items.length].focus();}else if(e.key==="Tab")setMenu(false);});
   $("#syncBtn").addEventListener("click",()=>openModal("sync"));
   $("#progOn").addEventListener("change",e=>{DB.showProgress=e.target.checked;save();renderProgress();});
-  $("#hideDoneBags").addEventListener("change",e=>{DB.hideDoneBags=e.target.checked;save();renderBags();});
+  $("#hideDoneBags").addEventListener("change",e=>{DB.hideDoneBags=e.target.checked;dropDoneBags(curSet());save();renderBags();renderStats();renderList();});
   $("#syncForm").addEventListener("submit",e=>{e.preventDefault();syncConnect();});
   $("#syncNowBtn").addEventListener("click",()=>syncNow());
   $("#syncOffBtn").addEventListener("click",syncDisconnect);

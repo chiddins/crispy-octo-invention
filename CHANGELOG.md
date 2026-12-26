@@ -7,6 +7,12 @@ the last one. It becomes `1.0.0` once it's stable.
 Builds before 0.8.3 showed a plain build number in the header (v39 to v46). Each
 version below lists that old number and the commits it covers.
 
+## 0.22.6 (2026-12-26)
+- With Hide completed on, completed bags can't stay selected. Turning it on unticks
+  any finished bags, and a bag you finish while it's on is unticked as it
+  disappears. Turning it off doesn't tick them again, and you can still tick a
+  finished bag yourself while it's off.
+
 ## 0.22.5 (2026-12-26)
 - In the Bags panel, Hide completed bags and Select all swapped places. Hide
   completed bags is now a switch in the panel header, labelled "Hide completed" so
