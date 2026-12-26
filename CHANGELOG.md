@@ -7,6 +7,11 @@ the last one. It becomes `1.0.0` once it's stable.
 Builds before 0.8.3 showed a plain build number in the header (v39 to v46). Each
 version below lists that old number and the commits it covers.
 
+## 0.22.5 (2026-12-26)
+- In the Bags panel, Hide completed bags and Select all swapped places. Hide
+  completed bags is now a switch in the panel header, labelled "Hide completed" so
+  it fits beside "Bags" on tablets. Select all sits under the pills.
+
 ## 0.22.4 (2026-10-08)
 - Fixed: Keep screen on could stay active after you'd turned it off. With the app
   open in two windows (a Chrome tab and the installed app, say), a window that was
