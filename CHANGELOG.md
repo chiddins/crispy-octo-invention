@@ -7,6 +7,19 @@ the last one. It becomes `1.0.0` once it's stable.
 Builds before 0.8.3 showed a plain build number in the header (v39 to v46). Each
 version below lists that old number and the commits it covers.
 
+## 0.23.0 (2026-12-26)
+- New Undo button. It takes back the last change to the open set's picks, missing
+  flags or bag ticks, one step at a time, up to 30 steps back. That includes picks,
+  Enter amount, Edit total, Reset (one part or the whole set), Flag missing and
+  ticking or unticking bags. A short message says what was undone ("Undone: Plate 2
+  x 4 (Red)"). Searching, filters and other view settings aren't steps.
+- On tablets Undo sits in the header next to the sync button, greyed out when
+  there's nothing to undo. On phones it's a round button floating at the bottom
+  right, shown only when there's something to undo, so the header keeps the full
+  app name. Ctrl+Z works too.
+- Undo history lasts while the app is open. It's cleared when a newer version
+  arrives from another device.
+
 ## 0.22.6 (2026-12-26)
 - With Hide completed on, completed bags can't stay selected. Turning it on unticks
   any finished bags, and a bag you finish while it's on is unticked as it

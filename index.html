@@ -74,7 +74,7 @@ header.app{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .brand h1 .beta{display:inline-block;font-family:var(--font-ui);font-size:11.4px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:3px 6px;border-radius:5px;background:var(--secondary);color:var(--secondary-ink);vertical-align:3px;margin-left:6px}
 .brand .tagline{font-size:13.8px;color:var(--muted);font-weight:600;letter-spacing:.02em}
 .hspace{flex:1}
-.hbar>#syncBtn{margin-left:auto}.hbar>#syncBtn,.hbar>.hdrtog,.hbar>.setwrap{flex:none}.brand h1,.brand .tagline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar>#undoBtn{margin-left:auto}@media (max-width:480px){.hbar>#syncBtn{margin-left:auto}}.hbar>#syncBtn,.hbar>.hdrtog,.hbar>.setwrap{flex:none}.brand h1,.brand .tagline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hprog{display:grid;grid-template-columns:auto minmax(48px,1fr) auto auto;align-items:center;column-gap:12px;row-gap:8px;padding-bottom:14px;font-size:14.4px;font-weight:600;color:var(--muted);white-space:nowrap}
 .hbar .hdrtog .tgicon{display:none;width:22px;height:22px;flex:none}
 .setwrap{position:relative}#settingsBtn[aria-expanded="true"]{border:2px solid var(--secondary)}
@@ -92,7 +92,7 @@ header.app{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 
 .btn,.iconbtn,.setsel,select.ctl,input.ctl,.toggle{height:var(--ctl);box-sizing:border-box}
 .iconbtn{background:var(--surface);border:1px solid var(--line);border-radius:9px;width:var(--ctl);display:inline-grid;place-items:center;color:var(--ink);box-shadow:var(--shadow)}
-.iconbtn:hover{border-color:var(--faint)}
+.iconbtn:hover{border-color:var(--faint)}.iconbtn:disabled{opacity:.35;cursor:default;border-color:var(--line)}.undofab{display:none}@media (max-width:480px){#undoBtn{display:none}.undofab{display:grid;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:56px;height:56px;border-radius:28px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.28)}.undofab svg{width:24px;height:24px}.undofab:disabled{display:none}body{padding-bottom:84px}.toast{left:16px;right:88px;transform:none;max-width:none}}.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
 .btn{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:0 14px;font-size:15.6px;font-weight:700;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:7px}
 .btn:hover{border-color:var(--faint)}
 a.btn{color:var(--ink);text-decoration:none}
@@ -352,8 +352,9 @@ small.foot{display:block;color:var(--faint);text-align:center;padding:8px 0 26px
   <div class="wrap hbar">
     <div class="brand">
       <span class="logo" aria-hidden="true"><span></span></span>
-      <div style="min-width:0"><h1>Brick Bag Merge <span class="verwrap"><span class="ver">v0.22.6</span><span class="beta">Beta</span></span></h1><div class="tagline">Pick bags &middot; sum the parts &middot; one pick&#8209;list</div></div>
+      <div style="min-width:0"><h1>Brick Bag Merge <span class="verwrap"><span class="ver">v0.23.0</span><span class="beta">Beta</span></span></h1><div class="tagline">Pick bags &middot; sum the parts &middot; one pick&#8209;list</div></div>
     </div>
+    <button class="iconbtn" id="undoBtn" title="Nothing to undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button class="iconbtn s-none" id="syncBtn" title="Sync: not set up" aria-label="Sync: not set up"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path class="ico-ok" d="m8.8 13.6 2.3 2.3 4.4-4.6"/><path class="ico-err" d="m9.9 11.4 4.4 4.4m0-4.4-4.4 4.4"/></svg><span class="synclbl" id="syncLbl"></span></button>
     <label class="toggle hdrtog hide" id="progToggle" title="Show progress"><input type="checkbox" class="cbx" id="progOn" aria-label="Show progress"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><svg class="tgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" opacity=".35"/><path d="M4 8h10M4 16h5"/></svg><span class="tglbl">Show progress</span></label>
     <div class="setwrap"><button class="iconbtn" id="settingsBtn" title="Settings" aria-label="Settings" aria-haspopup="menu" aria-expanded="false" aria-controls="settingsMenu"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -2594,7 +2595,27 @@ function catFallback(name){const n=name||"";for(let i=0;i<CATS.length;i++)if(CAT
 
 let DB={sets:{},order:[],current:null,theme:"system",seeded:false,imgSize:64,lowThreshold:10,lowThreshOn:true};
 let catMS=null,colorMS=null;
-function save(){try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}syncDirty();}
+function save(){undoTrack();try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}syncDirty();}
+/* undo: every change to a set's picks, missing flags or bag ticks is kept (the last 30, while the app is open),
+   whichever button made it, and can be taken back one step at a time. Saves in the same moment count as one step. */
+const UNDO_MAX=30;let undoStack=[],undoBase=null,undoTick=false;
+function undoState(s){return JSON.stringify({c:s.collected||{},m:s.missing||{},g:s.grabbed||{},s:s.selected||{}});}
+function undoTrack(){const s=curSet();if(!s){undoBase=null;return;}const st=undoState(s);
+  if(undoBase&&undoBase.id===s.id&&undoBase.st!==st&&!undoTick){undoStack.push({id:s.id,st:undoBase.st});if(undoStack.length>UNDO_MAX)undoStack.shift();undoTick=true;Promise.resolve().then(()=>{undoTick=false;});}
+  undoBase={id:s.id,st};syncUndoBtn();}
+function syncUndoBtn(){const n=undoStack.filter(e=>e.id===DB.current).length;["#undoBtn","#undoFab"].forEach(id=>{const b=$(id);if(!b)return;b.disabled=!n;b.title=n?"Undo ("+n+" step"+(n===1?"":"s")+" back)":"Nothing to undo";});}
+/* what an undo changed, in words: one part, one bag, or a count */
+function undoWhat(a,b){const pa=JSON.parse(a),pb=JSON.parse(b),keys=new Set(),bags=new Set();
+  ["c","m","g"].forEach(k=>{const x=pa[k]||{},y=pb[k]||{};new Set([...Object.keys(x),...Object.keys(y)]).forEach(q=>{if(JSON.stringify(x[q])!==JSON.stringify(y[q]))keys.add(q);});});
+  new Set([...Object.keys(pa.s||{}),...Object.keys(pb.s||{})]).forEach(q=>{if(!!(pa.s||{})[q]!==!!(pb.s||{})[q])bags.add(q);});
+  const part=k=>{const i=k.indexOf("|"),id=k.charAt(0)==="#"?k.slice(1,i):"",col=k.slice(i+1);return (partName(id)||id||"part")+(col?" ("+colorLabel(col)+")":"");};
+  const bits=[];if(keys.size===1)bits.push(part([...keys][0]));else if(keys.size)bits.push(keys.size+" parts");
+  if(bags.size===1)bits.push("Bag "+[...bags][0]+" selection");else if(bags.size)bits.push(bags.size+" bag selections");
+  return bits.join(", ")||"last change";}
+function undo(){const s=curSet();if(!s)return;let i=-1;for(let k=undoStack.length-1;k>=0;k--)if(undoStack[k].id===s.id){i=k;break;}if(i<0)return;
+  const e=undoStack.splice(i,1)[0],before=undoState(s),d=JSON.parse(e.st);s.collected=d.c;s.missing=d.m;s.grabbed=d.g;s.selected=d.s;
+  undoBase={id:s.id,st:e.st};save();renderStats();renderBags();renderList();syncUndoBtn();toast("Undone: "+undoWhat(before,e.st));}
+let toastT=0;function toast(msg){const t=$("#toast");if(!t)return;t.textContent=msg;t.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),2600);}
 function load(){try{const r=localStorage.getItem(LS);if(r)DB=JSON.parse(r);}catch(e){}}
 function curSet(){return DB.sets[DB.current]||null;}
 function bagKeyNum(b){const m=String(b).match(/\d+/);return m?parseInt(m[0],10):9999;}
@@ -2689,7 +2710,7 @@ function sortAgg(arr,s){
   return arr;
 }
 
-function render(){if(dropDoneBags(curSet()))save();renderSetSel();syncFilters();renderBags();renderStats();renderList();}
+function render(){if(dropDoneBags(curSet()))save();{const s=curSet();if(s&&(!undoBase||undoBase.id!==s.id))undoBase={id:s.id,st:undoState(s)};}syncUndoBtn();renderSetSel();syncFilters();renderBags();renderStats();renderList();}
 function renderSetSel(){const sel=$("#setSel");sel.innerHTML="";DB.order.forEach(id=>{const s=DB.sets[id];if(!s)return;const o=document.createElement("option");o.value=id;o.textContent=s.name+" ("+s.entries.length+")";if(id===DB.current)o.selected=true;sel.appendChild(o);});if(!DB.order.length){const o=document.createElement("option");o.textContent="No sets yet";sel.appendChild(o);}}
 function syncFilters(){const s=curSet();if(catMS)catMS.setSelected(s?(s.fCat||[]):[]);if(colorMS)colorMS.setSelected(s?(s.fColor||[]):[]);}
 function renderBags(){
@@ -3040,6 +3061,7 @@ function adoptRemote(d){
   Object.values(DB.sets).forEach(s=>{if(s){if(s.entries)migrateGrabbed(s);if(!s.collected)s.collected={};if(!s.missing)s.missing={};if(!Array.isArray(s.fCat))s.fCat=[];if(!Array.isArray(s.fColor))s.fColor=[];if(!Array.isArray(s.views))s.views=(s.view&&s.view!=="all")?[s.view]:[];}});
   try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}
   SYNC.rev=Number(d.rev)||0;SYNC.hash=syncHash();SYNC.dirty=false;
+  undoStack=[];undoBase=null;
   refreshControls();render();
 }
 function choose(title,html,labels){return new Promise(done=>{const ov=document.createElement("div");ov.className="overlay";ov.style.zIndex="70";ov.innerHTML='<div class="modal" role="alertdialog" aria-modal="true" style="max-width:480px"><div class="mhead"><h2></h2></div><div class="tabpane"><p class="hint" style="margin:0"></p><div class="mactions"></div></div></div>';ov.querySelector("h2").textContent=title;ov.querySelector(".hint").innerHTML=html;const acts=ov.querySelector(".mactions");labels.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(i===0?" primary":"");b.textContent=l;b.addEventListener("click",()=>{ov.remove();done(i);});acts.appendChild(b);});document.body.appendChild(ov);acts.querySelector("button").focus();});}
@@ -3177,6 +3199,8 @@ function init(){
   window.addEventListener("resize",fitLightbox);
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#lightbox").classList.contains("hide"))closeLightbox();else if(!$("#overlay").classList.contains("hide"))closeModal();}});
   $("#printBtn").addEventListener("click",()=>window.print());
+  $("#undoBtn").addEventListener("click",undo);$("#undoFab").addEventListener("click",undo);
+  document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="z"){const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(document.querySelector(".overlay:not(.hide)"))return;e.preventDefault();undo();}});
   $("#renameSetBtn").addEventListener("click",renameCurrent);
   $("#deleteSetBtn").addEventListener("click",deleteCurrent);
   $("#setSel").addEventListener("change",e=>{DB.current=e.target.value;save();render();});
@@ -3233,5 +3257,7 @@ document.addEventListener("DOMContentLoaded",init);
 })();
 </script>
 
+<button class="iconbtn undofab" id="undoFab" title="Nothing to undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
+<div class="toast hide" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
