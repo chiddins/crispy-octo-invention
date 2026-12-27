@@ -7,6 +7,20 @@ the last one. It becomes `1.0.0` once it's stable.
 Builds before 0.8.3 showed a plain build number in the header (v39 to v46). Each
 version below lists that old number and the commits it covers.
 
+## 0.24.0 (2026-12-27)
+- New Activity button next to Undo. It opens a list of your last 30 changes to the
+  open set, newest first, each in words with the part's photo and when it
+  happened: "Picked 10 × Brick 2 x 4 (Red)", "Into bags 1, 2", "Flagged 1 missing:
+  Plate 1 x 2 (White)", "Unticked Bag 2".
+- Each entry has its own Undo, which takes back just that change and leaves the
+  ones after it alone. Undo an early "Picked 2 × Plate" after picking 1 more and
+  you keep the 1.
+- The Undo button works the same way, taking back the newest entry. Undo history
+  is now saved on the device, so it survives a refresh or reopening the app. It
+  isn't synced. Choosing the other device's version in a sync conflict clears it.
+- On phones, Activity floats above the round Undo button and both appear once
+  there's something in the list.
+
 ## 0.23.0 (2026-12-26)
 - New Undo button. It takes back the last change to the open set's picks, missing
   flags or bag ticks, one step at a time, up to 30 steps back. That includes picks,

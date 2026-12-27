@@ -74,7 +74,7 @@ header.app{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 .brand h1 .beta{display:inline-block;font-family:var(--font-ui);font-size:11.4px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:3px 6px;border-radius:5px;background:var(--secondary);color:var(--secondary-ink);vertical-align:3px;margin-left:6px}
 .brand .tagline{font-size:13.8px;color:var(--muted);font-weight:600;letter-spacing:.02em}
 .hspace{flex:1}
-.hbar>#undoBtn{margin-left:auto}@media (max-width:480px){.hbar>#syncBtn{margin-left:auto}}.hbar>#syncBtn,.hbar>.hdrtog,.hbar>.setwrap{flex:none}.brand h1,.brand .tagline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hbar>#logBtn{margin-left:auto}@media (max-width:480px){.hbar>#syncBtn{margin-left:auto}}.hbar>#syncBtn,.hbar>.hdrtog,.hbar>.setwrap{flex:none}.brand h1,.brand .tagline{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hprog{display:grid;grid-template-columns:auto minmax(48px,1fr) auto auto;align-items:center;column-gap:12px;row-gap:8px;padding-bottom:14px;font-size:14.4px;font-weight:600;color:var(--muted);white-space:nowrap}
 .hbar .hdrtog .tgicon{display:none;width:22px;height:22px;flex:none}
 .setwrap{position:relative}#settingsBtn[aria-expanded="true"]{border:2px solid var(--secondary)}
@@ -92,7 +92,7 @@ header.app{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 
 .btn,.iconbtn,.setsel,select.ctl,input.ctl,.toggle{height:var(--ctl);box-sizing:border-box}
 .iconbtn{background:var(--surface);border:1px solid var(--line);border-radius:9px;width:var(--ctl);display:inline-grid;place-items:center;color:var(--ink);box-shadow:var(--shadow)}
-.iconbtn:hover{border-color:var(--faint)}.iconbtn:disabled{opacity:.35;cursor:default;border-color:var(--line)}.undofab{display:none}@media (max-width:480px){#undoBtn{display:none}.undofab{display:grid;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:56px;height:56px;border-radius:28px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.28)}.undofab svg{width:24px;height:24px}.undofab:disabled{display:none}body{padding-bottom:84px}.toast{left:16px;right:88px;transform:none;max-width:none}}.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
+.iconbtn:hover{border-color:var(--faint)}.iconbtn:disabled{opacity:.35;cursor:default;border-color:var(--line)}.undofab,.logfab{display:none}@media (max-width:480px){#undoBtn,#logBtn{display:none}.logfab{display:grid;position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;width:48px;height:48px;border-radius:24px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.28)}.logfab:disabled{display:none}.undofab{display:grid;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:56px;height:56px;border-radius:28px;border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.28)}.undofab svg{width:24px;height:24px}.undofab:disabled{display:none}body{padding-bottom:84px}.toast{left:16px;right:88px;transform:none;max-width:none}}.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;max-width:calc(100vw - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none}
 .btn{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:0 14px;font-size:15.6px;font-weight:700;box-shadow:var(--shadow);display:inline-flex;align-items:center;gap:7px}
 .btn:hover{border-color:var(--faint)}
 a.btn{color:var(--ink);text-decoration:none}
@@ -265,7 +265,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdrh,69px) +
 .amtrow input{flex:1;height:var(--ctl);border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--ink);padding:0 11px;font-weight:700;font-variant-numeric:tabular-nums}
 .amtrow .btn{flex:none}
 .amtsum{display:flex;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.amtthumb{width:56px;height:56px;flex:none;border-radius:8px;background:#fff;border:1px solid var(--line);object-fit:contain;padding:3px}
+.amtthumb{width:56px;height:56px;flex:none;border-radius:8px;background:#fff;border:1px solid var(--line);object-fit:contain;padding:3px}.loglist{padding:4px 18px 14px;max-height:min(70vh,640px);overflow:auto}.loghint{margin:10px 0 4px}.logempty{padding:18px 0;color:var(--muted);font-weight:600}.logrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.logrow:last-child{border-bottom:0}.logrow .amtthumb{width:44px;height:44px}.logic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted)}.logtxt{flex:1;min-width:0}.logt{font-weight:700;line-height:1.3}.logs{margin-top:2px;font-size:13.8px;font-weight:600;color:var(--muted);line-height:1.35}.logundo{flex:none}
 .amtinfo{min-width:0}
 .amtname{font-weight:600}
 .amtmeta{margin-top:3px;font-size:14.4px;color:var(--muted)}
@@ -352,8 +352,9 @@ small.foot{display:block;color:var(--faint);text-align:center;padding:8px 0 26px
   <div class="wrap hbar">
     <div class="brand">
       <span class="logo" aria-hidden="true"><span></span></span>
-      <div style="min-width:0"><h1>Brick Bag Merge <span class="verwrap"><span class="ver">v0.23.0</span><span class="beta">Beta</span></span></h1><div class="tagline">Pick bags &middot; sum the parts &middot; one pick&#8209;list</div></div>
+      <div style="min-width:0"><h1>Brick Bag Merge <span class="verwrap"><span class="ver">v0.24.0</span><span class="beta">Beta</span></span></h1><div class="tagline">Pick bags &middot; sum the parts &middot; one pick&#8209;list</div></div>
     </div>
+    <button class="iconbtn" id="logBtn" title="Activity" aria-label="Activity"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button>
     <button class="iconbtn" id="undoBtn" title="Nothing to undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
     <button class="iconbtn s-none" id="syncBtn" title="Sync: not set up" aria-label="Sync: not set up"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path class="ico-ok" d="m8.8 13.6 2.3 2.3 4.4-4.6"/><path class="ico-err" d="m9.9 11.4 4.4 4.4m0-4.4-4.4 4.4"/></svg><span class="synclbl" id="syncLbl"></span></button>
     <label class="toggle hdrtog hide" id="progToggle" title="Show progress"><input type="checkbox" class="cbx" id="progOn" aria-label="Show progress"><span class="cbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 6"/></svg></span><svg class="tgicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" opacity=".35"/><path d="M4 8h10M4 16h5"/></svg><span class="tglbl">Show progress</span></label>
@@ -2596,25 +2597,61 @@ function catFallback(name){const n=name||"";for(let i=0;i<CATS.length;i++)if(CAT
 let DB={sets:{},order:[],current:null,theme:"system",seeded:false,imgSize:64,lowThreshold:10,lowThreshOn:true};
 let catMS=null,colorMS=null;
 function save(){undoTrack();try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}syncDirty();}
-/* undo: every change to a set's picks, missing flags or bag ticks is kept (the last 30, while the app is open),
-   whichever button made it, and can be taken back one step at a time. Saves in the same moment count as one step. */
-const UNDO_MAX=30;let undoStack=[],undoBase=null,undoTick=false;
-function undoState(s){return JSON.stringify({c:s.collected||{},m:s.missing||{},g:s.grabbed||{},s:s.selected||{}});}
+/* activity and undo: each change to a set's picks, missing flags or bag ticks is logged as what it changed (3 of a part
+   into bag 2, a flag, a bag ticked), the last 30 per set, kept on this device. Undo takes back the newest; the Activity
+   list can take back any one of them and leaves later changes as they are. Saves in the same moment are one entry. */
+const LOGKEY="brickBagMerge.log",UNDO_MAX=30;let undoStack=[],undoBase=null,undoTick=false;
+try{const l=JSON.parse(localStorage.getItem(LOGKEY)||"[]");if(Array.isArray(l))undoStack=l.filter(e=>e&&e.d&&e.id);}catch(e){}
+function logSave(){try{localStorage.setItem(LOGKEY,JSON.stringify(undoStack));}catch(e){}}
+function undoState(s){return JSON.stringify({c:s.collected||{},m:s.missing||{},s:s.selected||{}});}
+function qtyMap(set){const m={};set.entries.forEach(e=>{const k=groupKey(e),b=String(e.bag),o=m[k]||(m[k]={});o[b]=(o[b]||0)+(Number(e.qty)||0);});return m;}
+function undoDelta(set,a,b){const pa=JSON.parse(a),pb=JSON.parse(b),q=qtyMap(set),n=(k,bag,v)=>v===true?((q[k]||{})[bag]||0):(Number(v)||0),d={c:{},m:{},s:{}};let any=false;
+  new Set([...Object.keys(pa.c),...Object.keys(pb.c)]).forEach(k=>{const x=pa.c[k]||{},y=pb.c[k]||{};new Set([...Object.keys(x),...Object.keys(y)]).forEach(bag=>{const dv=n(k,bag,y[bag])-n(k,bag,x[bag]);if(dv){(d.c[k]||(d.c[k]={}))[bag]=dv;any=true;}});});
+  new Set([...Object.keys(pa.m),...Object.keys(pb.m)]).forEach(k=>{const dv=(Number(pb.m[k])||0)-(Number(pa.m[k])||0);if(dv){d.m[k]=dv;any=true;}});
+  new Set([...Object.keys(pa.s),...Object.keys(pb.s)]).forEach(bag=>{const x=!!pa.s[bag],y=!!pb.s[bag];if(x!==y){d.s[bag]=y;any=true;}});
+  return any?d:null;}
+function mergeDelta(a,b){for(const k in b.c){const o=a.c[k]||(a.c[k]={});for(const bag in b.c[k]){const v=(o[bag]||0)+b.c[k][bag];if(v)o[bag]=v;else delete o[bag];}if(!Object.keys(o).length)delete a.c[k];}
+  for(const k in b.m){const v=(a.m[k]||0)+b.m[k];if(v)a.m[k]=v;else delete a.m[k];}
+  for(const bag in b.s){if(bag in a.s)delete a.s[bag];else a.s[bag]=b.s[bag];}}
 function undoTrack(){const s=curSet();if(!s){undoBase=null;return;}const st=undoState(s);
-  if(undoBase&&undoBase.id===s.id&&undoBase.st!==st&&!undoTick){undoStack.push({id:s.id,st:undoBase.st});if(undoStack.length>UNDO_MAX)undoStack.shift();undoTick=true;Promise.resolve().then(()=>{undoTick=false;});}
+  if(undoBase&&undoBase.id===s.id&&undoBase.st!==st){const d=undoDelta(s,undoBase.st,st);if(d){const last=undoStack[undoStack.length-1];
+    if(undoTick&&last&&last.id===s.id)mergeDelta(last.d,d);
+    else{undoStack.push({id:s.id,t:Date.now(),d});const mine=undoStack.filter(e=>e.id===s.id);if(mine.length>UNDO_MAX)undoStack.splice(undoStack.indexOf(mine[0]),1);if(undoStack.length>300)undoStack.splice(0,undoStack.length-300);}
+    if(last&&last.d&&!Object.keys(last.d.c).length&&!Object.keys(last.d.m).length&&!Object.keys(last.d.s).length)undoStack.splice(undoStack.indexOf(last),1);
+    undoTick=true;Promise.resolve().then(()=>{undoTick=false;});logSave();}}
   undoBase={id:s.id,st};syncUndoBtn();}
-function syncUndoBtn(){const n=undoStack.filter(e=>e.id===DB.current).length;["#undoBtn","#undoFab"].forEach(id=>{const b=$(id);if(!b)return;b.disabled=!n;b.title=n?"Undo ("+n+" step"+(n===1?"":"s")+" back)":"Nothing to undo";});}
-/* what an undo changed, in words: one part, one bag, or a count */
-function undoWhat(a,b){const pa=JSON.parse(a),pb=JSON.parse(b),keys=new Set(),bags=new Set();
-  ["c","m","g"].forEach(k=>{const x=pa[k]||{},y=pb[k]||{};new Set([...Object.keys(x),...Object.keys(y)]).forEach(q=>{if(JSON.stringify(x[q])!==JSON.stringify(y[q]))keys.add(q);});});
-  new Set([...Object.keys(pa.s||{}),...Object.keys(pb.s||{})]).forEach(q=>{if(!!(pa.s||{})[q]!==!!(pb.s||{})[q])bags.add(q);});
-  const part=k=>{const i=k.indexOf("|"),id=k.charAt(0)==="#"?k.slice(1,i):"",col=k.slice(i+1);return (partName(id)||id||"part")+(col?" ("+colorLabel(col)+")":"");};
-  const bits=[];if(keys.size===1)bits.push(part([...keys][0]));else if(keys.size)bits.push(keys.size+" parts");
-  if(bags.size===1)bits.push("Bag "+[...bags][0]+" selection");else if(bags.size)bits.push(bags.size+" bag selections");
-  return bits.join(", ")||"last change";}
-function undo(){const s=curSet();if(!s)return;let i=-1;for(let k=undoStack.length-1;k>=0;k--)if(undoStack[k].id===s.id){i=k;break;}if(i<0)return;
-  const e=undoStack.splice(i,1)[0],before=undoState(s),d=JSON.parse(e.st);s.collected=d.c;s.missing=d.m;s.grabbed=d.g;s.selected=d.s;
-  undoBase={id:s.id,st:e.st};save();renderStats();renderBags();renderList();syncUndoBtn();toast("Undone: "+undoWhat(before,e.st));}
+function syncUndoBtn(){const n=undoStack.filter(e=>e.id===DB.current).length;["#undoBtn","#undoFab"].forEach(id=>{const b=$(id);if(!b)return;b.disabled=!n;b.title=n?"Undo ("+n+" step"+(n===1?"":"s")+" back)":"Nothing to undo";});const f=$("#logFab");if(f)f.disabled=!n;}
+/* a logged change in words: a title (and the part it's about, for its photo) and a second line */
+function partLabel(k){const i=k.indexOf("|"),id=k.charAt(0)==="#"?k.slice(1,i):"",col=k.slice(i+1);return (partName(id)||id||k.slice(0,i)||"Part")+(col?" ("+colorLabel(col)+")":"");}
+function logInfo(d){const sum=o=>Object.values(o).reduce((a,v)=>a+v,0),keys=Object.keys(d.c),mk=Object.keys(d.m),bags=sortBags(Object.keys(d.s)),lines=[];let k=keys[0]||mk[0]||null,sub="";
+  if(keys.length===1){const n=sum(d.c[keys[0]]),bs=sortBags(Object.keys(d.c[keys[0]]));lines.push((n>=0?"Picked ":"Unpicked ")+Math.abs(n)+" × "+partLabel(keys[0]));sub=(n>=0?"Into ":"From ")+(bs.length>1?"bags ":"bag ")+bs.join(", ");}
+  else if(keys.length){let n=0;keys.forEach(q=>n+=sum(d.c[q]));lines.push((n>=0?"Picked ":"Unpicked ")+Math.abs(n)+" pieces across "+keys.length+" parts");k=null;}
+  if(mk.length===1){const n=d.m[mk[0]];lines.push((n>0?"Flagged "+n+" missing":"Cleared "+(-n)+" missing")+(keys.length===1&&keys[0]===mk[0]?"":": "+partLabel(mk[0])));}
+  else if(mk.length)lines.push("Changed missing flags on "+mk.length+" parts");
+  if(bags.length){const on=bags.filter(b=>d.s[b]),off=bags.filter(b=>!d.s[b]),bl=a=>a.length===1?"Bag "+a[0]:a.length+" bags";if(on.length)lines.push("Ticked "+bl(on));if(off.length)lines.push("Unticked "+bl(off));}
+  return {text:lines[0]||"Change",sub:[sub].concat(lines.slice(1)).filter(Boolean).join(" · "),k};}
+/* take back one logged change: its pieces come off those bags, flags and ticks go back; later changes stay */
+function undoEntry(e){const s=DB.sets[e.id];if(!s)return;const q=qtyMap(s),d=e.d;s.collected=s.collected||{};s.missing=s.missing||{};s.selected=s.selected||{};
+  for(const k in d.c){const col=s.collected[k]||(s.collected[k]={});for(const bag in d.c[k]){const max=(q[k]||{})[bag]||0,cur=col[bag]===true?max:(Number(col[bag])||0),v=Math.max(0,Math.min(max,cur-d.c[k][bag]));if(v)col[bag]=v;else delete col[bag];}if(!Object.keys(col).length)delete s.collected[k];}
+  for(const k in d.m){const v=Math.max(0,(Number(s.missing[k])||0)-d.m[k]);if(v)s.missing[k]=v;else delete s.missing[k];}
+  for(const bag in d.s)s.selected[bag]=!d.s[bag];
+  const i=undoStack.indexOf(e);if(i>=0)undoStack.splice(i,1);logSave();
+  if(s===curSet())undoBase={id:s.id,st:undoState(s)};save();renderStats();renderBags();renderList();syncUndoBtn();toast("Undone: "+logInfo(d).text);}
+function undo(){const s=curSet();if(!s)return;for(let k=undoStack.length-1;k>=0;k--)if(undoStack[k].id===s.id)return undoEntry(undoStack[k]);}
+function openLog(){const s=curSet(),ov=document.createElement("div");ov.className="overlay";
+  const close=()=>{ov.remove();document.removeEventListener("keydown",onKey);},onKey=e=>{if(e.key==="Escape"){e.preventDefault();close();}};
+  ov.innerHTML='<div class="modal" role="dialog" aria-modal="true" aria-label="Activity" style="max-width:560px"><div class="mhead"><h2>Activity</h2><button class="iconbtn" data-a="close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="loglist"></div></div>';
+  const list=ov.querySelector(".loglist");
+  const draw=()=>{const items=s?undoStack.filter(e=>e.id===s.id).slice().reverse():[];
+    list.innerHTML=items.length?'<p class="hint loghint">Your last '+(items.length===1?'change':items.length+' changes')+' to '+esc(s.name)+', newest first. Undo takes back just that one.</p>':'<p class="logempty">Nothing yet. Your picks, missing flags and bag ticks will show up here.</p>';
+    items.forEach(e=>{const info=logInfo(e.d),en=info.k?s.entries.find(x=>groupKey(x)===info.k):null,img=en?(en.img||blImg(en.id,en.color,"P")):"",row=document.createElement("div");row.className="logrow";
+      row.innerHTML=(info.k?'<img class="amtthumb" loading="lazy" alt="" src="'+esc(img||PLACE)+'" onerror="this.onerror=null;this.src=\''+PLACE+'\'">':'<span class="logic" aria-hidden="true">'+LOGBAG+'</span>')+
+        '<div class="logtxt"><div class="logt">'+esc(info.text)+'</div><div class="logs">'+esc([info.sub,ago(new Date(e.t).toISOString())].filter(Boolean).join(" · "))+'</div></div>'+
+        '<button type="button" class="editot logundo" aria-label="Undo: '+esc(info.text)+'">'+UNDOICON+'Undo</button>';
+      row.querySelector(".logundo").addEventListener("click",()=>{undoEntry(e);draw();});list.appendChild(row);});};
+  ov.addEventListener("click",e=>{if(e.target===ov||e.target.closest('[data-a="close"]'))close();});document.addEventListener("keydown",onKey);document.body.appendChild(ov);draw();}
+const UNDOICON='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+const LOGBAG='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 let toastT=0;function toast(msg){const t=$("#toast");if(!t)return;t.textContent=msg;t.classList.remove("hide");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add("hide"),2600);}
 function load(){try{const r=localStorage.getItem(LS);if(r)DB=JSON.parse(r);}catch(e){}}
 function curSet(){return DB.sets[DB.current]||null;}
@@ -3061,7 +3098,7 @@ function adoptRemote(d){
   Object.values(DB.sets).forEach(s=>{if(s){if(s.entries)migrateGrabbed(s);if(!s.collected)s.collected={};if(!s.missing)s.missing={};if(!Array.isArray(s.fCat))s.fCat=[];if(!Array.isArray(s.fColor))s.fColor=[];if(!Array.isArray(s.views))s.views=(s.view&&s.view!=="all")?[s.view]:[];}});
   try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){}
   SYNC.rev=Number(d.rev)||0;SYNC.hash=syncHash();SYNC.dirty=false;
-  undoStack=[];undoBase=null;
+  undoBase=null;
   refreshControls();render();
 }
 function choose(title,html,labels){return new Promise(done=>{const ov=document.createElement("div");ov.className="overlay";ov.style.zIndex="70";ov.innerHTML='<div class="modal" role="alertdialog" aria-modal="true" style="max-width:480px"><div class="mhead"><h2></h2></div><div class="tabpane"><p class="hint" style="margin:0"></p><div class="mactions"></div></div></div>';ov.querySelector("h2").textContent=title;ov.querySelector(".hint").innerHTML=html;const acts=ov.querySelector(".mactions");labels.forEach((l,i)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(i===0?" primary":"");b.textContent=l;b.addEventListener("click",()=>{ov.remove();done(i);});acts.appendChild(b);});document.body.appendChild(ov);acts.querySelector("button").focus();});}
@@ -3087,7 +3124,7 @@ async function syncNow(){
     const remoteRev=Number(d.rev)||0,localRev=Number(SYNC.rev)||0;
     if(remoteRev>localRev){
       if(!SYNC.dirty||syncHash(d.db)===syncHash())adoptRemote(d);
-      else if(await syncConflict(d)===1){await ghSaveCopy(SYNC.gistId);adoptRemote(d);}
+      else if(await syncConflict(d)===1){await ghSaveCopy(SYNC.gistId);undoStack=[];logSave();adoptRemote(d);}
       else await syncPush(remoteRev+1);
     }else if(SYNC.dirty)await syncPush(Math.max(remoteRev,localRev)+1);
     SYNC.lastSync=new Date().toISOString();syncMsg="";
@@ -3199,7 +3236,7 @@ function init(){
   window.addEventListener("resize",fitLightbox);
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#lightbox").classList.contains("hide"))closeLightbox();else if(!$("#overlay").classList.contains("hide"))closeModal();}});
   $("#printBtn").addEventListener("click",()=>window.print());
-  $("#undoBtn").addEventListener("click",undo);$("#undoFab").addEventListener("click",undo);
+  $("#undoBtn").addEventListener("click",undo);$("#undoFab").addEventListener("click",undo);$("#logBtn").addEventListener("click",openLog);$("#logFab").addEventListener("click",openLog);
   document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==="z"){const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;if(document.querySelector(".overlay:not(.hide)"))return;e.preventDefault();undo();}});
   $("#renameSetBtn").addEventListener("click",renameCurrent);
   $("#deleteSetBtn").addEventListener("click",deleteCurrent);
@@ -3257,6 +3294,7 @@ document.addEventListener("DOMContentLoaded",init);
 })();
 </script>
 
+<button class="iconbtn logfab" id="logFab" title="Activity" aria-label="Activity" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></button>
 <button class="iconbtn undofab" id="undoFab" title="Nothing to undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
 <div class="toast hide" id="toast" role="status" aria-live="polite"></div>
 </body>
